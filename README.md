@@ -1,30 +1,30 @@
 # task-manager-fastapi
 
-Aplicação fullstack de gerenciamento de tarefas: **API REST em Python (FastAPI + SQLite)**
-e **frontend em React + Tailwind CSS**.
+A fullstack task manager: **REST API in Python (FastAPI + SQLite)** and a
+**React + Tailwind CSS frontend**.
 
 ![Screenshot](docs/screenshot.png)
 
-## Funcionalidades
+## Features
 
-- Criar, editar, concluir e excluir tarefas
-- Prioridade (baixa / média / alta) e data de entrega, com destaque para tarefas atrasadas
-- Filtros por status e busca por título
-- Validação dos dados no backend (Pydantic) com mensagens de erro exibidas no frontend
-- Documentação automática da API em `/docs` (Swagger)
-- Testes da API com pytest e CI no GitHub Actions
+- Create, edit, complete and delete tasks
+- Priority (low / medium / high) and due date, with overdue tasks highlighted
+- Filter by status and search by title
+- Backend validation (Pydantic) with error messages shown in the frontend
+- Automatic API docs at `/docs` (Swagger)
+- API tests with pytest and CI on GitHub Actions
 
 ## Stack
 
-| Camada | Tecnologias |
+| Layer | Technologies |
 |---|---|
 | Backend | Python 3.11+, FastAPI, SQLModel (SQLAlchemy + Pydantic), SQLite |
 | Frontend | React 18, Vite, Tailwind CSS |
-| Qualidade | pytest, ruff, GitHub Actions |
+| Quality | pytest, ruff, GitHub Actions |
 
-## Como rodar
+## Running
 
-**Backend** (http://localhost:8000, documentação em http://localhost:8000/docs):
+**Backend** (http://localhost:8000, docs at http://localhost:8000/docs):
 
 ```bash
 cd backend
@@ -41,9 +41,9 @@ npm install
 npm run dev
 ```
 
-Se a API estiver em outro endereço, crie `frontend/.env` a partir de `.env.example`.
+If the API runs on another address, create `frontend/.env` from `.env.example`.
 
-Também é possível subir só a API com Docker:
+You can also run just the API with Docker:
 
 ```bash
 docker compose up --build
@@ -51,45 +51,45 @@ docker compose up --build
 
 ## Endpoints
 
-| Método | Rota | Descrição |
+| Method | Route | Description |
 |---|---|---|
 | `GET` | `/health` | Health check |
-| `GET` | `/tasks?done=&priority=&q=` | Lista tarefas (com filtros opcionais) |
-| `POST` | `/tasks` | Cria uma tarefa |
-| `GET` | `/tasks/{id}` | Busca uma tarefa |
-| `PATCH` | `/tasks/{id}` | Atualiza só os campos enviados |
-| `DELETE` | `/tasks/{id}` | Remove uma tarefa |
+| `GET` | `/tasks?done=&priority=&q=` | List tasks (optional filters) |
+| `POST` | `/tasks` | Create a task |
+| `GET` | `/tasks/{id}` | Get a task |
+| `PATCH` | `/tasks/{id}` | Update only the fields sent |
+| `DELETE` | `/tasks/{id}` | Delete a task |
 
-Exemplo:
+Example:
 
 ```bash
 curl -X POST localhost:8000/tasks \
   -H "Content-Type: application/json" \
-  -d '{"title": "Estudar FastAPI", "priority": "high", "due_date": "2026-12-20"}'
+  -d '{"title": "Learn FastAPI", "priority": "high", "due_date": "2026-12-20"}'
 ```
 
-## Testes
+## Tests
 
 ```bash
 cd backend
 pytest
 ```
 
-Cada teste usa um banco SQLite em memória separado, substituindo a dependência
-`get_session` do FastAPI (`app.dependency_overrides`).
+Each test uses its own in-memory SQLite database by overriding FastAPI's
+`get_session` dependency (`app.dependency_overrides`).
 
-## Estrutura
+## Layout
 
 ```
 backend/
 ├── app/
-│   ├── main.py       # rotas da API
-│   ├── models.py     # modelos SQLModel e schemas de entrada/saída
-│   └── database.py   # engine e sessão do banco
+│   ├── main.py       # API routes
+│   ├── models.py     # SQLModel models and input/output schemas
+│   └── database.py   # database engine and session
 └── tests/
 frontend/
 └── src/
-    ├── api.js        # chamadas HTTP para a API
-    ├── App.jsx       # estado da lista, filtros e busca
-    └── components/   # TaskForm e TaskItem
+    ├── api.js        # HTTP calls to the API
+    ├── App.jsx       # list state, filters and search
+    └── components/   # TaskForm and TaskItem
 ```
