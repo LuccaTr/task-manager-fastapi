@@ -4,9 +4,9 @@ import TaskForm from "./components/TaskForm";
 import TaskItem from "./components/TaskItem";
 
 const FILTERS = [
-  { label: "Todas", value: "" },
-  { label: "Pendentes", value: "false" },
-  { label: "Concluídas", value: "true" },
+  { label: "All", value: "" },
+  { label: "Pending", value: "false" },
+  { label: "Done", value: "true" },
 ];
 
 export default function App() {
@@ -48,7 +48,7 @@ export default function App() {
     <main className="max-w-2xl mx-auto px-4 py-10 space-y-6">
       <header>
         <h1 className="text-3xl font-bold text-slate-800">Task Manager</h1>
-        <p className="text-slate-500">{pending} tarefa(s) pendente(s)</p>
+        <p className="text-slate-500">{pending} pending task{pending === 1 ? "" : "s"}</p>
       </header>
 
       <TaskForm onCreate={(task) => run(() => api.create(task))} />
@@ -67,7 +67,7 @@ export default function App() {
         ))}
         <input
           className="ml-auto border rounded-lg px-3 py-1 text-sm"
-          placeholder="Buscar..."
+          placeholder="Search..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
         />
@@ -76,9 +76,9 @@ export default function App() {
       {error && <p className="bg-rose-100 text-rose-700 rounded-lg p-3 text-sm">{error}</p>}
 
       {loading ? (
-        <p className="text-slate-500">Carregando...</p>
+        <p className="text-slate-500">Loading...</p>
       ) : tasks.length === 0 ? (
-        <p className="text-slate-500 text-center py-8">Nenhuma tarefa por aqui.</p>
+        <p className="text-slate-500 text-center py-8">No tasks here.</p>
       ) : (
         <ul className="space-y-3">
           {tasks.map((task) => (

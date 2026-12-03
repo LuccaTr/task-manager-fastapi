@@ -3,7 +3,7 @@ const priorityStyles = {
   medium: "bg-amber-100 text-amber-700",
   high: "bg-rose-100 text-rose-700",
 };
-const priorityLabels = { low: "Baixa", medium: "Média", high: "Alta" };
+const priorityLabels = { low: "Low", medium: "Medium", high: "High" };
 
 function isOverdue(task) {
   if (!task.due_date || task.done) return false;
@@ -18,7 +18,7 @@ export default function TaskItem({ task, onToggle, onDelete }) {
         className="mt-1 h-5 w-5 accent-indigo-600"
         checked={task.done}
         onChange={() => onToggle(task)}
-        aria-label={`Marcar "${task.title}" como concluída`}
+        aria-label={`Mark "${task.title}" as done`}
       />
       <div className="flex-1 min-w-0">
         <p className={`font-medium break-words ${task.done ? "line-through text-slate-400" : ""}`}>{task.title}</p>
@@ -27,14 +27,14 @@ export default function TaskItem({ task, onToggle, onDelete }) {
           <span className={`px-2 py-0.5 rounded-full ${priorityStyles[task.priority]}`}>{priorityLabels[task.priority]}</span>
           {task.due_date && (
             <span className={`px-2 py-0.5 rounded-full ${isOverdue(task) ? "bg-rose-600 text-white" : "bg-slate-100 text-slate-600"}`}>
-              {isOverdue(task) ? "Atrasada · " : ""}
-              {new Date(task.due_date + "T00:00").toLocaleDateString("pt-BR")}
+              {isOverdue(task) ? "Overdue · " : ""}
+              {new Date(task.due_date + "T00:00").toLocaleDateString("en-IE")}
             </span>
           )}
         </div>
       </div>
       <button onClick={() => onDelete(task)} className="text-slate-400 hover:text-rose-600 text-sm">
-        Excluir
+        Delete
       </button>
     </li>
   );
